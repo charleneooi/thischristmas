@@ -38,6 +38,7 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem)}
 h3{font-size:1.35rem}
 p{margin:0 0 1em;max-width:62ch}
 a{color:var(--link)}
+u{text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pine);z-index:10}
@@ -125,6 +126,11 @@ footer p{max-width:none;margin:0}
      below the last one, and fill it in. Each coach needs a unique "id"
      (lowercase letters, numbers and hyphens only, e.g. "maria-tan").
      Photos: put a file name like "maria.jpg" (same folder) or leave "".
+
+     FORMATTING inside any paragraph, caption or intro:
+       **bold**     *italic*     __underline__
+     e.g. "I love **puns**, the colour *orange* and __potato salad__."
+     Keep each pair of marks together on one piece of text.
      ===================================================================== -->
 <script>
 const INITIATIVE = {
@@ -260,6 +266,12 @@ const COACHES = [
   var I = INITIATIVE;
   var $ = function(id){ return document.getElementById(id); };
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function rich(node, text){
+    var s = String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    s = s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<u>$1</u>").replace(/\*(.+?)\*/g,"<em>$1</em>");
+    node.innerHTML = s;
+  }
+  function para(t){ var p = el("p"); rich(p, t); return p; }
   function safe(u){ return /^(https:\/\/|mailto:|tel:)/.test(u||"") ? u : "#"; }
   function initials(n){ return n.split(/\s+/).map(function(w){return w[0]||"";}).join("").slice(0,2).toUpperCase(); }
   function ball(c){
@@ -272,9 +284,9 @@ const COACHES = [
   document.title = I.title + " · " + I.tagline;
   $("title").textContent = I.title;
   $("tagline").textContent = I.tagline;
-  $("intro").textContent = I.intro;
+  rich($("intro"), I.intro);
   $("when").textContent = I.when;
-  $("giveMsg").textContent = I.giving.message;
+  rich($("giveMsg"), I.giving.message);
   $("giveOrg").textContent = I.giving.organisation ? "Proceeds go to: " + I.giving.organisation : "Organisation: coming soon!";
   if(I.giving.organisation && I.giving.url){
     var g = el("a","btn small","Learn about them"); g.href = safe(I.giving.url); g.target="_blank"; g.rel="noopener"; $("giveLink").appendChild(g);
@@ -286,7 +298,7 @@ const COACHES = [
     var a = el("a","orn"); a.href = "#" + c.id;
     a.appendChild(ball(c));
     a.appendChild(el("h3",null,c.name));
-    a.appendChild(el("p","cap",c.caption));
+    var cp = el("p","cap"); rich(cp, c.caption); a.appendChild(cp);
     a.appendChild(el("span","meet","Read " + c.name.split(" ")[0] + "’s story"));
     $("coachGrid").appendChild(a);
   });
@@ -313,10 +325,10 @@ const COACHES = [
     p.appendChild(ball(c));
     var right = el("div");
     right.appendChild(el("h2",null,c.name));
-    right.appendChild(el("p","sub",c.caption));
+    var sp = el("p","sub"); rich(sp, c.caption); right.appendChild(sp);
 
-    right.appendChild(block("Why I became a coach", (c.story||[]).map(function(t){ return el("p",null,t); })));
-    right.appendChild(block("A little about me", (c.profile||[]).map(function(t){ return el("p",null,t); })));
+    right.appendChild(block("Why I became a coach", (c.story||[]).map(function(t){ return para(t); })));
+    right.appendChild(block("A little about me", (c.profile||[]).map(function(t){ return para(t); })));
 
     var ul = el("ul","xp");
     (c.experience||[]).forEach(function(x){ var li = el("li"); li.appendChild(el("b",null,x.title)); if(x.detail) li.appendChild(el("span",null,x.detail)); ul.appendChild(li); });
@@ -328,7 +340,7 @@ const COACHES = [
       right.appendChild(block("My coaching focus areas", [chips]));
     }
     if((c.approach||[]).length){
-      right.appendChild(block("My coaching approach", c.approach.map(function(t){ return el("p",null,t); })));
+      right.appendChild(block("My coaching approach", c.approach.map(function(t){ return para(t); })));
     }
 
     var ct = el("div","contact");
