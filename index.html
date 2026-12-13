@@ -175,26 +175,30 @@ const COACHES = [
   },
   {
     id: "coach-two",
-    name: "Coach Two",
-    caption: "[One friendly line about this coach]",
+    name: "Rachel",
+    caption: "Supporting your journey towards wholeness",
     photo: "",
-    story: ["[Backstory goes here.]"],
-    profile: ["[Profile goes here.]"],
-    experience: [ { title: "[Role]", detail: "[Organisation, years]" } ],
-    focus: [ "[Focus area]", "[Focus area]" ],
-    approach: ["[Coaching approach goes here.]"],
+    story: ["Loss changed me. Walking through grief, and slowly finding my way back to myself, taught me the beauty of slowing down and looking within. It showed me that meaning often lives in the quiet moments we're tempted to rush past. I hope to hold space for others as they navigate their own journeys and reconnect with who they truly are."],
+    profile: ["I'm happiest in the simple moments - a walk in nature, a yoga session on my mat, a conversation that goes deeper than small talk. Nearly two years of yoga have opened my eyes to how closely mind, body and spirit are woven together. I try to live by authenticity, compassion and service, and I believe we are all still learning and growing, every day."],
+    experience: [ { title: "Spending over 11 years in business consulting, data analytics and customer service have taught me how to listen well. Along the way, my coaching training and personal journey have deepened my sense of resilience and self-awareness, showing me how much it matters to live in line with what we truly value." } ],
+    focus: [ "Self-discovery and personal growth", "Life purpose and inner alignment", "Navigating life transitions and loss", "Mindfulness and emotional well-being" ],
+    approach: ["I take a gentle, whole-person approach to our work together. My goal is to create a judgment-free space where you can show up exactly as you are and feel genuinely heard. By listening deeply and asking the right questions, I’ll help you tap back into your own intuition so you can move forward with clarity, confidence, and purpose."],
     contact: { website: "", email: "coach2@example.com", phone: "", links: [] }
   },
   {
     id: "coach-three",
-    name: "Coach Three",
+    name: "Wan Ling",
     caption: "[One friendly line about this coach]",
     photo: "",
-    story: ["[Backstory goes here.]"],
-    profile: ["[Profile goes here.]"],
-    experience: [ { title: "[Role]", detail: "[Organisation, years]" } ],
-    focus: [ "[Focus area]", "[Focus area]" ],
-    approach: ["[Coaching approach goes here.]"],
+    story: ["I started my coaching journey out of curiosity and in all honesty – to see if it would a viable financial stream that didn’t look like the typical 9-5 template. I entered the course full of confidence (imagining it to be yet another communications course), only to be immediately humbled at all the unlearning and relearning I had to do. Along the way, I was delighted to discover that the spirit of coaching is aligned with strengths based approaches - stuff I did in the workplace over 14 years with passion. Essentially – everyone has the strength and capacity to learn and solve their own dilemmas. We don’t exactly need solutions – what we do need is a dedicated space for us to reflect on our own tensions, and in the processing achieve clarity on our next steps forward. I’ve personally experienced what coaching can do for me, over and over again, and yes, this, thing, actually, works. And so I’m here, to see how I can be of service to more people, who may be holding their own unresolved packages."],
+    profile: ["I carry my heart on my sleeve. Beginning to outgrow my goody-two-shoes persona at a grand old age of 40, to live a more free life more aligned to my authentic unicorn self. I love Singapore, and wish that our people could realise just how much more powerful they could be if they learnt to let go of some of the older stories and learnt to dance a little with their lives and roles. I run a thrift shop and derive great joy selling clothing we used to wear when we were teens :D I love my pesky boy, anxious husband, mom dad & elder brother with all my heart. "],
+    experience: [
+	{ title: "14 years of experience as team lead in healthcare transformation and organisational culture, supporting leaders, young people, and teams through complexity, ambiguity, and change" },
+      	{ title: "2-3 years running a sustainable thrift business" },
+    	{ title: "A deep practice in strengths based communication approaches" },
+      	{ title: "Lived experience from having personally walked the path of self-work and turning my marriage around with my partner" } ],
+    focus: [ "Personal Growth", "Family and Relationships", "Navigating Workplace Tensions", "Transiting into Leadership Positions" ],
+    approach: ["If you've been feeling stuck about something for some time (personal growth, career, relationships, or something that matters to you), come chat with me. I can't give you answers, but I can be present with you, reflect honest observations, and ask questions to help you sense make what you're going through. Through this process, I hope to support you in discovering new ground with yourself, look past your inner noises and find clarity to move ahead."],
     contact: { website: "", email: "coach3@example.com", phone: "", links: [] }
   }
 ];
@@ -299,7 +303,7 @@ const COACHES = [
     a.appendChild(ball(c));
     a.appendChild(el("h3",null,c.name));
     var cp = el("p","cap"); rich(cp, c.caption); a.appendChild(cp);
-    a.appendChild(el("span","meet","Read " + c.name.split(" ")[0] + "’s story"));
+    a.appendChild(el("span","meet","Read " + c.name + "’s story"));
     $("coachGrid").appendChild(a);
   });
 
@@ -344,7 +348,7 @@ const COACHES = [
     }
 
     var ct = el("div","contact");
-    ct.appendChild(el("h3",null,"Meet with " + c.name.split(" ")[0]));
+    ct.appendChild(el("h3",null,"Meet with " + c.name));
     ct.appendChild(el("p",null,"Drop me a message to arrange a free session."));
     var row = el("div","row");
     var e = el("a","btn","Email: " + c.contact.email); e.href = "mailto:" + c.contact.email + "?subject=" + encodeURIComponent("Free Christmas coaching session"); row.appendChild(e);
